@@ -1,0 +1,97 @@
+// Version 1, section 5: "Bestsellers". A top-6 chart for this month: the
+// big photo on the left follows the row being looked at. Prices, ratings and
+// sales counts are DEMO numbers.
+
+export const BESTSELLERS = {
+  kicker: 'Top 6 this month',
+  title: 'Pune’s',
+  titleEm: 'favourites.',
+  intro: 'What pet parents bought most this month. Order any of them on WhatsApp, delivered the same day.',
+  updated: 'Updated every Monday',
+}
+
+const img = (slug) => ({
+  src: `/products-v1/${slug}-640.webp`,
+  srcSet: `/products-v1/${slug}-360.webp 360w, /products-v1/${slug}-640.webp 640w`,
+})
+
+export const PRODUCTS = [
+  {
+    slug: 'dog-food',
+    name: 'Chicken & rice dry dog food',
+    pet: 'Dogs',
+    size: '3 kg bag',
+    price: 1149,
+    mrp: 1299,
+    rating: 4.8,
+    reviews: 412,
+    sold: '1,240',
+    note: 'Real chicken first, gentle rice. Our most re-ordered bag.',
+    ...img('dog-food'),
+  },
+  {
+    slug: 'cat-food',
+    name: 'Ocean fish dry cat food',
+    pet: 'Cats',
+    size: '1.5 kg bag',
+    price: 799,
+    mrp: 899,
+    rating: 4.7,
+    reviews: 288,
+    sold: '960',
+    note: 'Fish-rich recipe with taurine for eyes and heart.',
+    ...img('cat-food'),
+  },
+  {
+    slug: 'rope-toy',
+    name: 'Cotton rope tug toy',
+    pet: 'Dogs',
+    size: '35 cm',
+    price: 199,
+    mrp: 249,
+    rating: 4.6,
+    reviews: 231,
+    sold: '880',
+    note: 'Cleans teeth while they play. Safe cotton.',
+    ...img('rope-toy'),
+  },
+  {
+    slug: 'donut-bed',
+    name: 'Fluffy donut bed',
+    pet: 'Dogs & cats',
+    size: 'Medium, 60 cm',
+    price: 1299,
+    mrp: 1599,
+    rating: 4.9,
+    reviews: 196,
+    sold: '610',
+    note: 'Calming raised rim, machine washable.',
+    ...img('donut-bed'),
+  },
+  {
+    slug: 'harness',
+    name: 'Harness and leash set',
+    pet: 'Dogs',
+    size: 'S to XL',
+    price: 599,
+    mrp: 749,
+    rating: 4.7,
+    reviews: 174,
+    sold: '540',
+    note: 'No-pull front clip, soft padded straps.',
+    ...img('harness'),
+  },
+  {
+    slug: 'bowls',
+    name: 'Steel bowls on wooden stand',
+    pet: 'Dogs & cats',
+    size: 'Set of 2',
+    price: 549,
+    mrp: 699,
+    rating: 4.8,
+    reviews: 139,
+    sold: '450',
+    note: 'Raised for easy eating, rust-free steel.',
+    ...img('bowls'),
+  },
+]

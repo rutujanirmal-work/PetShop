@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- route-head -->
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Wag &amp; Whisker, Pune: healthy pets, food, toys, accessories and care for dogs, cats, birds, fish, turtles, rabbits and cattle. Chat with us on WhatsApp."
+    />
+    <title>Wag &amp; Whisker | Everything Your Pet Loves, Under One Roof</title>
+    <!-- Hero pets photo: fetched in parallel with the JS. Keep srcset/sizes in
+         step with LandingV1/constants/heroContent.js -->
+    <link
+      rel="preload"
+      as="image"
+      href="/hero-v1/pets-960.webp"
+      imagesrcset="/hero-v1/pets-640.webp 640w, /hero-v1/pets-960.webp 960w, /hero-v1/pets-1280.webp 1280w, /hero-v1/pets-1600.webp 1600w"
+      imagesizes="(max-width: 1023px) 100vw, 56vw"
+      fetchpriority="high"
+    />
+    <!-- /route-head -->
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

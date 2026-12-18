@@ -1,0 +1,217 @@
+/* Fonts are self-hosted (no Google Fonts request). Each @font-face has a
+   unicode-range, so a file only downloads when its characters are used.
+   Fraunces with its optical-size axis: big headlines get the high-contrast
+   "display" cut automatically, small text the sturdier text cut. */
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/fraunces/opsz-italic.css';
+@import '@fontsource-variable/instrument-sans/wght.css';
+
+@import 'tailwindcss';
+
+/* Fallback faces sized close to the web fonts, so text keeps roughly the
+   same width when the real font swaps in. */
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Georgia');
+  size-adjust: 104%;
+  ascent-override: 94%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Instrument Fallback';
+  src: local('Segoe UI'), local('Arial');
+  size-adjust: 96%;
+  ascent-override: 98%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+/* ==========================================================================
+   VERSION 1 — "The Pet Issue" (editorial magazine on clean white)
+   Pure white page, near-black ink type and one accent: WhatsApp green ("wa").
+   Every token becomes a Tailwind class:
+   --color-wa-600 → text-wa-600 / bg-wa-600, --font-display → font-display
+   ========================================================================== */
+@theme {
+  --color-paper-50: #ffffff;
+  --color-paper-100: #ffffff; /* page background */
+  --color-paper-200: #eeecf3; /* hairlines, soft fills */
+
+  --color-ink-900: #15131c; /* headlines, body */
+  --color-ink-700: #3a3744;
+  --color-ink-500: #615d6c; /* captions (AA on white) */
+
+  --color-wa-100: #e6f9ee; /* soft green wash */
+  --color-wa-500: #25d366; /* WhatsApp green, PRIMARY fill (ink text on it) */
+  --color-wa-600: #179c4a; /* large accent text (3:1+ on white) */
+  --color-wa-700: #127a3a; /* small accent text (AA on white) */
+
+  --font-display: 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif;
+  --font-sans: 'Instrument Sans Variable', 'Instrument Fallback', system-ui, sans-serif;
+
+  --ease-print: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+html {
+  background: var(--color-paper-100);
+  color: var(--color-ink-900);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body { font-family: var(--font-sans); }
+::selection { background: var(--color-wa-500); color: var(--color-ink-900); }
+
+/* Small caps label used for kickers, issue lines and captions. In the
+   components layer, so a text-[size] utility on the element still wins. */
+@layer components {
+  .kicker {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+}
+
+/* --- Button shine (hero + navbar CTAs only): a slanted band of light runs
+   across the button every few seconds. ---------------------------------- */
+.btn-shine {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  inset-block: -20%;
+  left: 0;
+  width: 45%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 0%, var(--shine, rgb(255 255 255 / 0.55)) 50%, transparent 100%);
+  transform: translateX(-160%) skewX(-18deg);
+  animation: btn-shine 3.4s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+@keyframes btn-shine {
+  0% { transform: translateX(-160%) skewX(-18deg); }
+  55%, 100% { transform: translateX(380%) skewX(-18deg); }
+}
+
+/* --- Navbar: white backdrop and hairline once the page scrolls --------- */
+.mh { transition: background-color 0.35s, box-shadow 0.35s, backdrop-filter 0.35s; }
+.mh.is-scrolled {
+  background: rgb(255 255 255 / 0.92);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 var(--color-paper-200);
+}
+/* Nav links: a short green bar slides in under the hovered link */
+.nav-link { position: relative; }
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-wa-500);
+  transform: scaleX(0);
+  transition: transform 0.35s var(--ease-print);
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after { transform: scaleX(1); }
+
+/* Mobile contents overlay */
+.toc { transition: opacity 0.35s, visibility 0.35s; }
+.toc:not(.is-open) { opacity: 0; visibility: hidden; }
+.toc li { transition: transform 0.5s var(--ease-print), opacity 0.5s; }
+.toc:not(.is-open) li { transform: translateY(1rem); opacity: 0; }
+
+/* --- Hero: "ink print" headline ------------------------------------------
+   Each line sits in a clipping box and rises into place, one after another,
+   like lines coming off a press. Runs on CSS alone, so it plays on the
+   pre-rendered page before any JavaScript arrives. */
+.print-line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.print-line > span {
+  display: inline-block;
+  animation: print-rise 1.1s var(--ease-print) both;
+  animation-delay: calc(0.15s + var(--i, 0) * 0.13s);
+}
+@keyframes print-rise {
+  from { transform: translateY(105%) skewY(4deg); }
+  to { transform: none; }
+}
+.fade-up { animation: fade-up 0.9s var(--ease-print) both; animation-delay: var(--d, 0.6s); }
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* --- Hero: the pets settle in --------------------------------------------
+   The photo is painted at once (good for LCP) and only slides up into place;
+   no fade, so it counts as visible from the first frame. */
+.pets-in { animation: pets-in 1.3s var(--ease-print) 0.1s both; }
+@keyframes pets-in {
+  from { transform: translateY(5%) scale(0.97); }
+  to { transform: none; }
+}
+
+/* Text links: the underline draws itself on hover/focus */
+.cover-line .ink-underline {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px no-repeat;
+  transition: background-size 0.5s var(--ease-print);
+}
+.cover-line:hover .ink-underline,
+.cover-line:focus-visible .ink-underline { background-size: 100% 1px; }
+.cover-line .arrow { transition: transform 0.4s var(--ease-print); }
+.cover-line:hover .arrow,
+.cover-line:focus-visible .arrow { transform: translateX(4px); }
+
+/* Pets photo: fade the far left/right edges so the cat's toy wand, which
+   runs off the frame, melts into the white page instead of ending in a cut. */
+.pets-edge {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+
+/* --- Shop by pet: story circles + active pet ---------------------------- */
+.story-disc { transition: transform 0.45s var(--ease-print); }
+.story.is-active .story-disc { transform: scale(1.06); }
+.story.is-active .story-label { color: var(--color-ink-900); font-weight: 600; }
+/* ring fills over the 2-second cycle; full when paused */
+.story-ring { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.story-ring.is-running { animation: story-ring 2s linear forwards; }
+@keyframes story-ring {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.sp-photo {
+  opacity: 0;
+  transform: translateY(18px) scale(0.96);
+  transition: opacity 0.45s, transform 0.6s var(--ease-print);
+}
+.sp-photo.is-active { opacity: 1; transform: none; }
+.sp-details { animation: fade-up 0.55s var(--ease-print) both; }
+
+/* --- Meet our pets: cards rise in, one after another, on each tab ------- */
+/* "backwards" (not "both") so the hover lift still works after it ends */
+.chat-roll { animation: chat-roll 46s linear infinite; }
+.chat-roll.is-reverse { animation-direction: reverse; animation-duration: 52s; }
+.chat-wall:hover .chat-roll, .chat-wall:focus-within .chat-roll { animation-play-state: paused; }
+@keyframes chat-roll { to { transform: translateY(-50%); } }
+.fade-y { mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent); }
+.ff-result { animation: fade-up 0.45s var(--ease-print) both; }
+.mp-card { animation: fade-up 0.6s var(--ease-print) backwards; animation-delay: var(--d, 0s); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-shine::after { animation: none; opacity: 0; }
+  .print-line > span,
+  .fade-up,
+  .pets-in { animation: none; }
+  .sp-photo, .story-disc { transition: none; }
+  .sp-details, .story-ring.is-running, .mp-card, .ff-result, .chat-roll { animation: none; }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
