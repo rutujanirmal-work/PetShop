@@ -83,7 +83,7 @@ function Stamp({ text }) {
 
 function Passport() {
   return (
-    <figure className="relative mx-auto w-full max-w-[25rem] rotate-[-2deg] rounded-[1.75rem] border border-paper-200 bg-white p-5 shadow-[0_40px_70px_-45px_rgb(21_19_28/0.45)] transition-transform duration-500 hover:rotate-0 sm:p-6">
+    <figure className="relative mx-auto w-full max-w-[25rem] rounded-[1.75rem] border border-paper-200 bg-white p-5 shadow-[0_40px_70px_-45px_rgb(21_19_28/0.45)] sm:p-6">
       <div className="flex items-center justify-between border-b border-dashed border-paper-200 pb-3">
         <p className="flex items-center gap-2 text-sm font-semibold text-ink-900">
           <span className="grid size-6 place-items-center rounded-full bg-wa-500 text-ink-900">

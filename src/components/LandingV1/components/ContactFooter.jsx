@@ -21,6 +21,37 @@ function MailIcon({ className = '' }) {
   )
 }
 
+function FacebookIcon({ className = '' }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4a20 20 0 0 0-2.2-.1c-2.2 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z" />
+    </svg>
+  )
+}
+
+function InstagramIcon({ className = '' }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className={className}>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+      <circle cx="12" cy="12" r="3.8" />
+      <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  )
+}
+
+// Footer social icons in each brand's own colour, linking to Auto Appy's
+// official accounts. Auto Appy has no Facebook page, so that one opens the site.
+const SOCIALS = [
+  { name: 'WhatsApp', href: SITE.whatsappHref, bg: '#25D366', Icon: WhatsAppIcon },
+  { name: 'Facebook', href: BUILT_BY.href, bg: '#1877F2', Icon: FacebookIcon },
+  {
+    name: 'Instagram',
+    href: 'https://www.instagram.com/autoappy',
+    bg: 'radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)',
+    Icon: InstagramIcon,
+  },
+]
+
 // Version 1, section 10: the closing WhatsApp panel (pets sitting on its top
 // edge) and the footer: brand, section links, store, contact, and the
 // "Demo website. Website by Auto Appy" credit.
@@ -105,16 +136,22 @@ function ContactFooter() {
               Wag <em className="font-normal text-wa-500">&amp;</em> Whisker
             </a>
             <p className="mt-3 max-w-xs text-sm leading-relaxed">{FOOTER.tagline}</p>
-            <a
-              href={whatsappLink()}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-5 inline-flex items-center gap-2 rounded-full bg-wa-500 px-4 py-2 text-sm font-semibold text-ink-900"
-            >
-              <WhatsAppIcon className="size-4" />
-              WhatsApp us
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
+            <ul className="mt-5 flex items-center gap-3">
+              {SOCIALS.map(({ name, href, bg, Icon }) => (
+                <li key={name}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${name} (opens in a new tab)`}
+                    className="grid size-10 place-items-center rounded-full text-white transition-transform hover:-translate-y-0.5"
+                    style={{ background: bg }}
+                  >
+                    <Icon className="size-5" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {FOOTER.columns.map((col) => (

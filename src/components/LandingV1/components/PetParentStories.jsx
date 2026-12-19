@@ -154,7 +154,7 @@ function PetParentStories() {
         </a>
       </div>
 
-      <div className="chat-wall fade-y grid h-[34rem] grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-7 lg:h-[clamp(28rem,74svh,38rem)]">
+      <div className="chat-wall grid h-[34rem] grid-cols-1 gap-3 overflow-hidden rounded-[1.75rem] border border-paper-200 bg-white p-3 sm:grid-cols-2 lg:col-span-7 lg:h-[clamp(28rem,74svh,38rem)]">
         <ChatColumn chats={CHATS} className="sm:hidden" />
         <ChatColumn chats={left} className="hidden sm:block" />
         <ChatColumn chats={right} reverse className="hidden sm:block" />
