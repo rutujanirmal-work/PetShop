@@ -9,6 +9,7 @@ import { normalizePath } from './components/common/utils/normalizePath'
 const PAGES = {
   '/': () => import('./components/LandingV1/LandingV1'),
   '/v1': () => import('./components/LandingV1/LandingV1'),
+  '/v2': () => import('./components/LandingV2/LandingV2'),
 }
 
 const root = document.getElementById('root')

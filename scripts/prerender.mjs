@@ -42,14 +42,19 @@ if (appScript) {
 const ROUTES = {
   '/': 'index.html',
   '/v1': 'v1/index.html',
+  '/v2': 'v2/index.html',
 }
 
 const V1_FONTS = ['fraunces-latin-opsz-normal', 'fraunces-latin-opsz-italic', 'instrument-sans-latin-wght-normal']
-const FONTS = { '/': V1_FONTS, '/v1': V1_FONTS }
+const V2_FONTS = ['bricolage-grotesque-latin-wght-normal', 'instrument-sans-latin-wght-normal']
+const FONTS = { '/': V1_FONTS, '/v1': V1_FONTS, '/v2': V2_FONTS }
 
 // index.html's <!-- route-head --> block is written for Version 1. Other
 // versions add their own entry here to swap it.
-const HEADS = {}
+const HEADS = {
+  '/v2': `<meta name="theme-color" content="#c9300f" />
+    <link rel="preload" as="image" href="/hero-v2/golden-800.webp" imagesrcset="/hero-v2/golden-480.webp 480w, /hero-v2/golden-800.webp 800w" imagesizes="(max-width: 1023px) 80vw, 36vw" fetchpriority="high" />`,
+}
 
 const rendered = Object.fromEntries(Object.keys(ROUTES).map((url) => [url, render(url)]))
 

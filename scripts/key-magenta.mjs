@@ -11,12 +11,12 @@ for (let i = 0; i < data.length; i += 4) {
   const m = Math.min(r, b) - g
   if (m > 90) data[i + 3] = 0
   else if (m > 25) {
-    const a = 1 - (m - 25) / 65
+    // un-mix the magenta: pixel = a*fg + (1-a)*#FF00FF  ->  solve for fg
+    const a = Math.max(0.05, 1 - (m - 25) / 65)
     data[i + 3] = Math.round(255 * a)
-    // pull the magenta tint out of the edge pixel
-    const k = Math.min(r, b) - g
-    data[i] = Math.max(0, r - k * (1 - a))
-    data[i + 2] = Math.max(0, b - k * (1 - a))
+    data[i] = Math.min(255, Math.max(0, (r - (1 - a) * 255) / a))
+    data[i + 1] = Math.min(255, Math.max(0, g / a))
+    data[i + 2] = Math.min(255, Math.max(0, (b - (1 - a) * 255) / a))
   } else if (m > 4) {
     // faint pink cast on fur edges: neutralise toward green level
     data[i] = Math.round(r - (m - 4))
@@ -28,6 +28,7 @@ const trimmed = await sharp(keyed).trim({ threshold: 1 }).png().toBuffer()
 const meta = await sharp(trimmed).metadata()
 console.log('trimmed', meta.width, meta.height)
 for (const w of [480, 800, 1200]) {
+  if (w > meta.width && w !== 480) continue
   const o = await sharp(trimmed).resize(w).webp({ quality: 82, alphaQuality: 90 }).toFile(`${outBase}-${w}.webp`)
   console.log(w, o.width, o.height, o.size)
 }
