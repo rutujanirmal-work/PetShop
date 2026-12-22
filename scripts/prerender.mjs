@@ -53,6 +53,11 @@ const FONTS = { '/': V1_FONTS, '/v1': V1_FONTS, '/v2': V2_FONTS }
 // versions add their own entry here to swap it.
 const HEADS = {
   '/v2': `<meta name="theme-color" content="#c9300f" />
+    <meta
+      name="description"
+      content="Wag &amp; Whisker, Pune: healthy pets, food, toys, grooming and vet care for dogs, cats, birds, fish, turtles, rabbits and cattle feed. Chat with us on WhatsApp."
+    />
+    <title>Wag &amp; Whisker | Complete Pet Store in Pune</title>
     <link rel="preload" as="image" href="/hero-v2/golden-800.webp" imagesrcset="/hero-v2/golden-480.webp 480w, /hero-v2/golden-800.webp 800w" imagesizes="(max-width: 1023px) 80vw, 36vw" fetchpriority="high" />`,
 }
 
